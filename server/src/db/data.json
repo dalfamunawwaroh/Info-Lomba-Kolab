@@ -60,7 +60,7 @@
       "id": 4,
       "name": "Rina Wijaya",
       "email": "mahasiswa@kolab.id",
-      "password": "$2a$10$KzHYC8vUPnomYO6FaNrXn.ngu/rhIXNuNmZgFz6jixTtZH2k.4Jsi",
+      "password": "$2a$10$R3gBAT0PPFvAbg/Ykw8ztemMdbUzK3zPPKvc/RFbwaGWEMVWhtapy",
       "role": "mahasiswa",
       "nip_nim": "2241720088",
       "phone": "085712348899",
@@ -229,6 +229,58 @@
       "status": "active",
       "avatar": null,
       "created_at": "2026-11-16T02:23:17.634Z"
+    },
+    {
+      "id": 1794814682920,
+      "name": "Ishid Lucrenze",
+      "email": "dalpaaagame@gmail.com",
+      "password": "$2a$10$am5IQLQGiVE0K8xgZBaCCeWX3jtxPJF0GNjzHZgBVq2Q6m.ZgsUhu",
+      "role": "mahasiswa",
+      "nip_nim": "6070123456789",
+      "phone": "",
+      "startup_id": 1792393015541,
+      "startup_name": "JagoAI",
+      "status": "active",
+      "avatar": null,
+      "created_at": "2026-11-16T07:38:02.920Z"
+    },
+    {
+      "id": 1794903622194,
+      "name": "Test",
+      "email": "bukan-email",
+      "password": "$2a$10$nl2xMjQBeJiRr4BgXFBkRODe.Y60JHEFEnmzzS3WmvA6dTQWAaaBm",
+      "role": "mahasiswa",
+      "nip_nim": "",
+      "phone": "",
+      "startup_id": 1,
+      "startup_name": "Teknologi Informasi",
+      "position": "",
+      "program_studi": "",
+      "tempat_lahir": "",
+      "tanggal_lahir": "",
+      "instagram": "",
+      "linkedin": "",
+      "foto_pribadi": null,
+      "tanda_tangan": null,
+      "expertise": [],
+      "skills": [],
+      "status": "active",
+      "avatar": null,
+      "created_at": "2026-11-17T08:20:22.194Z"
+    },
+    {
+      "id": 1796177190728,
+      "name": "Afa Piw",
+      "email": "afapiw@gmail.com",
+      "password": "$2a$10$4G1rxihVZK6OYYqAP86mvu2LwajsJjWOwRqE9sfYoU9mRUFqkn3l.",
+      "role": "mahasiswa",
+      "nip_nim": "607012301",
+      "phone": "",
+      "startup_id": 1792393015541,
+      "startup_name": "JagoAI",
+      "status": "active",
+      "avatar": null,
+      "created_at": "2026-12-02T02:06:30.728Z"
     }
   ],
   "startups": [
@@ -247,6 +299,14 @@
       "description": "Kroomboxxxx",
       "status": "active",
       "created_at": "2026-10-20"
+    },
+    {
+      "id": 1794815327087,
+      "name": "Uni Inside",
+      "code": "UI",
+      "description": "",
+      "status": "active",
+      "created_at": "2026-11-16"
     }
   ],
   "competitions": [
@@ -374,9 +434,9 @@
       "competition_title": "Indonesian UI/UX Design Challenge 2026",
       "leader_id": 6,
       "leader_name": "Dewi Lestari",
-      "advisor_id": 3,
-      "advisor_name": "Prof. Siti Aminah, Ph.D.",
-      "advisor_status": "pending",
+      "advisor_id": 2,
+      "advisor_name": "Dr. Budi Santoso, M.T.",
+      "advisor_status": "approved",
       "status": "forming",
       "members": [
         {
@@ -386,7 +446,14 @@
           "status": "confirmed"
         }
       ],
-      "created_at": "2026-02-20"
+      "created_at": "2026-02-20",
+      "advisors": [
+        {
+          "id": 2,
+          "name": "Dr. Budi Santoso, M.T.",
+          "status": "approved"
+        }
+      ]
     },
     {
       "id": 1792461577099,
@@ -642,6 +709,45 @@
         }
       ],
       "created_at": "2026-10-29"
+    },
+    {
+      "id": 1794814797537,
+      "name": "Josjis",
+      "competition_id": 3,
+      "competition_title": "AI Startup & Business Plan Competition",
+      "leader_id": 1794814682920,
+      "leader_name": "Ishid Lucrenze",
+      "advisor_id": null,
+      "advisor_name": null,
+      "advisor_status": "pending",
+      "status": "forming",
+      "members": [
+        {
+          "user_id": 1794814682920,
+          "name": "Ishid Lucrenze",
+          "role": "Ketua Tim",
+          "status": "confirmed"
+        },
+        {
+          "user_id": 1792393066687,
+          "name": "Dalfa Munawwarotul Mahmudah",
+          "role": "Anggota",
+          "status": "confirmed"
+        },
+        {
+          "user_id": 5,
+          "name": "Ahmad Fauzi",
+          "role": "Anggota",
+          "status": "confirmed"
+        },
+        {
+          "user_id": 4,
+          "name": "Rina Wijaya",
+          "role": "Anggota",
+          "status": "confirmed"
+        }
+      ],
+      "created_at": "2026-11-16T07:39:57.537Z"
     }
   ],
   "submissions": [
@@ -656,8 +762,10 @@
       "applicant_name": "Prof. Siti Aminah, Ph.D.",
       "applicant_role": "dosen",
       "notes": "Saya tertarik membimbing tim ini karena topik UI/UX sesuai kepakaran riset saya.",
-      "status": "pending",
-      "submitted_at": "2026-02-21T09:00:00.000Z"
+      "status": "rejected",
+      "submitted_at": "2026-02-21T09:00:00.000Z",
+      "admin_notes": "",
+      "processed_at": "2026-11-16T07:42:35.246Z"
     },
     {
       "id": 2,
@@ -672,9 +780,41 @@
       "notes": "Permohonan penambahan 1 anggota baru sebagai UI Designer.",
       "status": "approved",
       "submitted_at": "2026-02-18T14:30:00.000Z"
+    },
+    {
+      "id": 1794814816869,
+      "type": "advisor_request",
+      "type_label": "Pengajuan Dosen Pembimbing oleh Tim",
+      "team_id": 1794814797537,
+      "team_name": "Josjis",
+      "competition_title": "AI Startup & Business Plan Competition",
+      "applicant_id": 1794814682920,
+      "applicant_name": "Ishid Lucrenze",
+      "applicant_role": "mahasiswa",
+      "target_advisor_id": 1793345533086,
+      "target_advisor_name": "Livvie Twalrose",
+      "notes": "",
+      "status": "pending",
+      "submitted_at": "2026-11-16T07:40:16.869Z"
     }
   ],
   "broadcasts": [
+    {
+      "id": "BC-004",
+      "title": "test",
+      "target": "Semua Pengguna",
+      "targetCode": "all",
+      "category": "Info Umum",
+      "priority": "normal",
+      "message": "woii",
+      "actionUrl": "",
+      "scheduleDate": null,
+      "sentAt": "2026-11-16 14:45",
+      "recipientsCount": 14,
+      "readCount": 0,
+      "status": "Terkirim",
+      "created_at": "2026-11-16T07:45:42.196Z"
+    },
     {
       "id": "BC-001",
       "title": "Pendaftaran Hackathon National 2026 Diperpanjang!",
@@ -722,6 +862,422 @@
     }
   ],
   "activities": [
+    {
+      "id": "1796177303729-7220",
+      "entity_type": "user",
+      "entity_id": 1796177190728,
+      "action": "reset_password",
+      "title": "Password akun \"afapiw@gmail.com\" direset via kode verifikasi",
+      "description": "",
+      "actor_id": 1796177190728,
+      "actor_name": "Afa Piw",
+      "actor_role": "mahasiswa",
+      "metadata": null,
+      "created_at": "2026-12-02T02:08:23.729Z"
+    },
+    {
+      "id": "1796177266600-77734",
+      "entity_type": "password_reset",
+      "entity_id": 1796177263348,
+      "action": "request",
+      "title": "Permintaan reset password \"afapiw@gmail.com\"",
+      "description": "Kode verifikasi dikirim otomatis via email",
+      "actor_id": 1796177190728,
+      "actor_name": "Afa Piw",
+      "actor_role": "mahasiswa",
+      "metadata": null,
+      "created_at": "2026-12-02T02:07:46.600Z"
+    },
+    {
+      "id": "1796177205864-12844",
+      "entity_type": "password_reset",
+      "entity_id": 1796177203164,
+      "action": "request",
+      "title": "Permintaan reset password \"afapiw@gmail.com\"",
+      "description": "Kode verifikasi dikirim otomatis via email",
+      "actor_id": 1796177190728,
+      "actor_name": "Afa Piw",
+      "actor_role": "mahasiswa",
+      "metadata": null,
+      "created_at": "2026-12-02T02:06:45.864Z"
+    },
+    {
+      "id": "1796177190735-45087",
+      "entity_type": "user",
+      "entity_id": 1796177190728,
+      "action": "register",
+      "title": "Registrasi user \"Afa Piw\"",
+      "description": "Role: mahasiswa • Email: afapiw@gmail.com",
+      "actor_id": 1796177190728,
+      "actor_name": "Afa Piw",
+      "actor_role": "mahasiswa",
+      "metadata": null,
+      "created_at": "2026-12-02T02:06:30.735Z"
+    },
+    {
+      "id": "1796176997748-90677",
+      "entity_type": "password_reset",
+      "entity_id": 1796176994763,
+      "action": "request",
+      "title": "Permintaan reset password \"dalfamunawwaroh@gmail.com\"",
+      "description": "Kode verifikasi dikirim otomatis via email",
+      "actor_id": 1792393066687,
+      "actor_name": "Dalfa Munawwarotul Mahmudah",
+      "actor_role": "mahasiswa",
+      "metadata": null,
+      "created_at": "2026-12-02T02:03:17.748Z"
+    },
+    {
+      "id": "1796176325690-91736",
+      "entity_type": "password_reset",
+      "entity_id": 1796176322712,
+      "action": "request",
+      "title": "Permintaan reset password \"dalfamunawwaroh@gmail.com\"",
+      "description": "Kode verifikasi dikirim otomatis via email",
+      "actor_id": 1792393066687,
+      "actor_name": "Dalfa Munawwarotul Mahmudah",
+      "actor_role": "mahasiswa",
+      "metadata": null,
+      "created_at": "2026-12-02T01:52:05.690Z"
+    },
+    {
+      "id": "1796176189749-1005",
+      "entity_type": "password_reset",
+      "entity_id": 1796176187040,
+      "action": "request",
+      "title": "Permintaan reset password \"dalfamunawwaroh@gmail.com\"",
+      "description": "Kode verifikasi dikirim otomatis via email",
+      "actor_id": 1792393066687,
+      "actor_name": "Dalfa Munawwarotul Mahmudah",
+      "actor_role": "mahasiswa",
+      "metadata": null,
+      "created_at": "2026-12-02T01:49:49.749Z"
+    },
+    {
+      "id": "1796122866606-57109",
+      "entity_type": "password_reset",
+      "entity_id": 1796122864756,
+      "action": "request",
+      "title": "Permintaan reset password \"dalfamunawwaroh@gmail.com\"",
+      "description": "Kode verifikasi dikirim otomatis via email",
+      "actor_id": 1792393066687,
+      "actor_name": "Dalfa Munawwarotul Mahmudah",
+      "actor_role": "mahasiswa",
+      "metadata": null,
+      "created_at": "2026-12-01T11:01:06.606Z"
+    },
+    {
+      "id": "1796122730519-6402",
+      "entity_type": "password_reset",
+      "entity_id": 1796122728697,
+      "action": "request",
+      "title": "Permintaan reset password \"dewi.lestari@student.kolab.id\"",
+      "description": "Kode verifikasi dikirim otomatis via email",
+      "actor_id": 6,
+      "actor_name": "Dewi Lestari",
+      "actor_role": "mahasiswa",
+      "metadata": null,
+      "created_at": "2026-12-01T10:58:50.520Z"
+    },
+    {
+      "id": "1796122663412-74439",
+      "entity_type": "password_reset",
+      "entity_id": 1796122660637,
+      "action": "request",
+      "title": "Permintaan reset password \"dewi.lestari@student.kolab.id\"",
+      "description": "Kode verifikasi dikirim otomatis via email",
+      "actor_id": 6,
+      "actor_name": "Dewi Lestari",
+      "actor_role": "mahasiswa",
+      "metadata": null,
+      "created_at": "2026-12-01T10:57:43.412Z"
+    },
+    {
+      "id": "1796118942940-81246",
+      "entity_type": "password_reset",
+      "entity_id": 1796118759401,
+      "action": "send_code",
+      "title": "Kode verifikasi reset password dikirim ke \"dewi.lestari@student.kolab.id\"",
+      "description": "Berlaku 10 menit • Email message-id: debug-mode",
+      "actor_id": 1,
+      "actor_name": "Admin Ko+Lab System Tes",
+      "actor_role": "admin",
+      "metadata": null,
+      "created_at": "2026-12-01T09:55:42.940Z"
+    },
+    {
+      "id": "1796118759470-38671",
+      "entity_type": "password_reset",
+      "entity_id": 1796118759401,
+      "action": "request",
+      "title": "Permintaan reset password \"dewi.lestari@student.kolab.id\"",
+      "description": "Kode verifikasi dikirim otomatis via email",
+      "actor_id": 6,
+      "actor_name": "Dewi Lestari",
+      "actor_role": "mahasiswa",
+      "metadata": null,
+      "created_at": "2026-12-01T09:52:39.470Z"
+    },
+    {
+      "id": "1796118759332-20686",
+      "entity_type": "password_reset",
+      "entity_id": 1796118759255,
+      "action": "request",
+      "title": "Permintaan reset password \"dosen@kolab.id\"",
+      "description": "Kode verifikasi dikirim otomatis via email",
+      "actor_id": 2,
+      "actor_name": "Dr. Budi Santoso, M.T.",
+      "actor_role": "dosen",
+      "metadata": null,
+      "created_at": "2026-12-01T09:52:39.332Z"
+    },
+    {
+      "id": "1796118724390-52473",
+      "entity_type": "user",
+      "entity_id": 4,
+      "action": "reset_password",
+      "title": "Password akun \"mahasiswa@kolab.id\" direset via kode verifikasi",
+      "description": "",
+      "actor_id": 4,
+      "actor_name": "Rina Wijaya",
+      "actor_role": "mahasiswa",
+      "metadata": null,
+      "created_at": "2026-12-01T09:52:04.390Z"
+    },
+    {
+      "id": "1796118714473-76105",
+      "entity_type": "password_reset",
+      "entity_id": 1796118714389,
+      "action": "request",
+      "title": "Permintaan reset password \"mahasiswa@kolab.id\"",
+      "description": "Kode verifikasi dikirim otomatis via email",
+      "actor_id": 4,
+      "actor_name": "Rina Wijaya",
+      "actor_role": "mahasiswa",
+      "metadata": null,
+      "created_at": "2026-12-01T09:51:54.473Z"
+    },
+    {
+      "id": "1796118345622-83289",
+      "entity_type": "password_reset",
+      "entity_id": 1796118345545,
+      "action": "request",
+      "title": "Permintaan reset password \"mahasiswa@kolab.id\"",
+      "description": "Kode verifikasi dikirim otomatis via email",
+      "actor_id": 4,
+      "actor_name": "Rina Wijaya",
+      "actor_role": "mahasiswa",
+      "metadata": null,
+      "created_at": "2026-12-01T09:45:45.622Z"
+    },
+    {
+      "id": "1794903700659-68756",
+      "entity_type": "competition",
+      "entity_id": 1794903700516,
+      "action": "delete",
+      "title": "Lomba \"TEST Lomba Dosen (edited)\" dihapus",
+      "description": "",
+      "actor_id": 1,
+      "actor_name": "Admin Ko+Lab System Tes",
+      "actor_role": "admin",
+      "metadata": null,
+      "created_at": "2026-11-17T08:21:40.659Z"
+    },
+    {
+      "id": "1794903700549-95337",
+      "entity_type": "competition",
+      "entity_id": 1794903700516,
+      "action": "update",
+      "title": "Lomba \"TEST Lomba Dosen (edited)\" diperbarui",
+      "description": "",
+      "actor_id": 2,
+      "actor_name": "Dr. Budi Santoso, M.T.",
+      "actor_role": "dosen",
+      "metadata": null,
+      "created_at": "2026-11-17T08:21:40.549Z"
+    },
+    {
+      "id": "1794903700528-79649",
+      "entity_type": "competition",
+      "entity_id": 1794903700516,
+      "action": "create",
+      "title": "Lomba \"TEST Lomba Dosen\" ditambahkan",
+      "description": "Kategori: Software Development • Deadline: 2027-01-01 • Oleh: Dr. Budi Santoso, M.T.",
+      "actor_id": 2,
+      "actor_name": "Dr. Budi Santoso, M.T.",
+      "actor_role": "dosen",
+      "metadata": null,
+      "created_at": "2026-11-17T08:21:40.528Z"
+    },
+    {
+      "id": "1794903636270-19103",
+      "entity_type": "user",
+      "entity_id": 1794903622567,
+      "action": "delete",
+      "title": "User \"Test\" dihapus",
+      "description": "",
+      "actor_id": 1,
+      "actor_name": "Admin Ko+Lab System Tes",
+      "actor_role": "admin",
+      "metadata": null,
+      "created_at": "2026-11-17T08:20:36.270Z"
+    },
+    {
+      "id": "1794903636228-1876",
+      "entity_type": "user",
+      "entity_id": 1794903622429,
+      "action": "delete",
+      "title": "User \"Test\" dihapus",
+      "description": "",
+      "actor_id": 1,
+      "actor_name": "Admin Ko+Lab System Tes",
+      "actor_role": "admin",
+      "metadata": null,
+      "created_at": "2026-11-17T08:20:36.228Z"
+    },
+    {
+      "id": "1794903622719-46001",
+      "entity_type": "user",
+      "entity_id": 4,
+      "action": "update",
+      "title": "User \"Rina Wijaya\" diperbarui",
+      "description": "",
+      "actor_id": 4,
+      "actor_name": "Rina Wijaya",
+      "actor_role": "mahasiswa",
+      "metadata": null,
+      "created_at": "2026-11-17T08:20:22.720Z"
+    },
+    {
+      "id": "1794903622676-93487",
+      "entity_type": "user",
+      "entity_id": 4,
+      "action": "update",
+      "title": "User \"Rina Wijaya\" diperbarui",
+      "description": "",
+      "actor_id": 4,
+      "actor_name": "Rina Wijaya",
+      "actor_role": "mahasiswa",
+      "metadata": null,
+      "created_at": "2026-11-17T08:20:22.676Z"
+    },
+    {
+      "id": "1794903622571-73458",
+      "entity_type": "user",
+      "entity_id": 1794903622567,
+      "action": "create",
+      "title": "User \"Test\" dibuat",
+      "description": "Role: mahasiswa • Email: t2@y.com",
+      "actor_id": 1,
+      "actor_name": "Admin Ko+Lab System Tes",
+      "actor_role": "admin",
+      "metadata": null,
+      "created_at": "2026-11-17T08:20:22.571Z"
+    },
+    {
+      "id": "1794903622436-68966",
+      "entity_type": "user",
+      "entity_id": 1794903622429,
+      "action": "create",
+      "title": "User \"Test\" dibuat",
+      "description": "Role: superadmin • Email: t1@y.com",
+      "actor_id": 1,
+      "actor_name": "Admin Ko+Lab System Tes",
+      "actor_role": "admin",
+      "metadata": null,
+      "created_at": "2026-11-17T08:20:22.436Z"
+    },
+    {
+      "id": "1794903622203-76381",
+      "entity_type": "user",
+      "entity_id": 1794903622194,
+      "action": "create",
+      "title": "User \"Test\" dibuat",
+      "description": "Role: mahasiswa • Email: bukan-email",
+      "actor_id": 1,
+      "actor_name": "Admin Ko+Lab System Tes",
+      "actor_role": "admin",
+      "metadata": null,
+      "created_at": "2026-11-17T08:20:22.203Z"
+    },
+    {
+      "id": "1794815327097-3097",
+      "entity_type": "startup",
+      "entity_id": 1794815327087,
+      "action": "create",
+      "title": "Startup \"Uni Inside\" dibuat",
+      "description": "Kode: UI",
+      "actor_id": 1,
+      "actor_name": "Admin Ko+Lab System Tes",
+      "actor_role": "admin",
+      "metadata": null,
+      "created_at": "2026-11-16T07:48:47.097Z"
+    },
+    {
+      "id": "1794815142202-31858",
+      "entity_type": "broadcast",
+      "entity_id": "BC-004",
+      "action": "create",
+      "title": "Broadcast \"test\" dikirim",
+      "description": "Target: Semua Pengguna • Kategori: Info Umum",
+      "actor_id": 1,
+      "actor_name": "Admin Ko+Lab System Tes",
+      "actor_role": "admin",
+      "metadata": null,
+      "created_at": "2026-11-16T07:45:42.202Z"
+    },
+    {
+      "id": "1794814955256-84035",
+      "entity_type": "submission",
+      "entity_id": 1,
+      "action": "rejected",
+      "title": "Pengajuan \"Pengajuan Pembimbingan Dosen\" ditolak",
+      "description": "Pemohon: Prof. Siti Aminah, Ph.D. • Tim: InnovateX Design",
+      "actor_id": 1,
+      "actor_name": "Admin Ko+Lab System Tes",
+      "actor_role": "admin",
+      "metadata": null,
+      "created_at": "2026-11-16T07:42:35.256Z"
+    },
+    {
+      "id": "1794814816879-42377",
+      "entity_type": "submission",
+      "entity_id": 1794814816869,
+      "action": "create",
+      "title": "Tim \"Josjis\" mengajukan Livvie Twalrose sebagai pembimbing",
+      "description": "",
+      "actor_id": 1794814682920,
+      "actor_name": "Ishid Lucrenze",
+      "actor_role": "mahasiswa",
+      "metadata": null,
+      "created_at": "2026-11-16T07:40:16.879Z"
+    },
+    {
+      "id": "1794814797546-9992",
+      "entity_type": "team",
+      "entity_id": 1794814797537,
+      "action": "create",
+      "title": "Tim \"Josjis\" dibuat via pendaftaran lomba",
+      "description": "Lomba: AI Startup & Business Plan Competition • Ketua: Ishid Lucrenze",
+      "actor_id": 1794814682920,
+      "actor_name": "Ishid Lucrenze",
+      "actor_role": "mahasiswa",
+      "metadata": null,
+      "created_at": "2026-11-16T07:39:57.546Z"
+    },
+    {
+      "id": "1794814682923-88562",
+      "entity_type": "user",
+      "entity_id": 1794814682920,
+      "action": "register",
+      "title": "Registrasi user \"Ishid Lucrenze\"",
+      "description": "Role: mahasiswa • Email: dalpaaagame@gmail.com",
+      "actor_id": 1794814682920,
+      "actor_name": "Ishid Lucrenze",
+      "actor_role": "mahasiswa",
+      "metadata": null,
+      "created_at": "2026-11-16T07:38:02.923Z"
+    },
     {
       "id": "1794795797642-80358",
       "entity_type": "user",
@@ -1319,6 +1875,53 @@
       "actor_role": "admin",
       "metadata": null,
       "created_at": "2026-10-20T02:20:19.639Z"
+    }
+  ],
+  "password_resets": [
+    {
+      "id": 1796176994763,
+      "user_id": 1792393066687,
+      "email": "dalfamunawwaroh@gmail.com",
+      "user_name": "Dalfa Munawwarotul Mahmudah",
+      "status": "sent",
+      "code_hash": "$2a$10$K4Yq6DxrwcNi/kzBW8vo3.ZZhdK7k2EBGx5XOL3GyL0VJuBOSIeO6",
+      "attempts": 0,
+      "max_attempts": 5,
+      "expires_at": "2026-12-02T02:13:14.971Z",
+      "sent_at": "2026-12-02T02:03:14.763Z",
+      "created_at": "2026-12-02T02:03:14.763Z",
+      "updated_at": "2026-12-02T02:03:14.763Z"
+    },
+    {
+      "id": 1796177203164,
+      "user_id": 1796177190728,
+      "email": "afapiw@gmail.com",
+      "user_name": "Afa Piw",
+      "status": "superseded",
+      "code_hash": "$2a$10$V1RiepvDcpZ30wC.GCsENendTWZe6/syMt828WunWe7DOyqYyZpRq",
+      "attempts": 0,
+      "max_attempts": 5,
+      "expires_at": "2026-12-02T02:16:43.326Z",
+      "sent_at": "2026-12-02T02:06:43.164Z",
+      "created_at": "2026-12-02T02:06:43.164Z",
+      "updated_at": "2026-12-02T02:07:43.347Z"
+    },
+    {
+      "id": 1796177263348,
+      "user_id": 1796177190728,
+      "email": "afapiw@gmail.com",
+      "user_name": "Afa Piw",
+      "status": "used",
+      "code_hash": "$2a$10$9h/ZGS7ztZ8VuR7LXo59L.ap3g0d7bxvee4Ysx8LNGpwwmY4SUigG",
+      "attempts": 0,
+      "max_attempts": 5,
+      "expires_at": "2026-12-02T02:17:43.491Z",
+      "sent_at": "2026-12-02T02:07:43.348Z",
+      "created_at": "2026-12-02T02:07:43.347Z",
+      "updated_at": "2026-12-02T02:08:23.537Z",
+      "reset_token_hash": null,
+      "reset_token_expires_at": null,
+      "verified_at": "2026-12-02T02:08:10.222Z"
     }
   ]
 }

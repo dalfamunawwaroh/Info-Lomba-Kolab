@@ -1,9 +1,8 @@
-import bcrypt from 'bcryptjs';
 import { db } from '../db/index.js';
 import { syncPasswordReset, logActivity } from '../db/sync.js';
-import { sendPasswordResetOtp, isMailEnabled } from '../services/mailer.js';
+import { isMailEnabled } from '../services/mailer.js';
+import { issueOtp, OTP_TTL_MINUTES, RESEND_COOLDOWN_SECONDS } from '../utils/otp.js';
 
-const OTP_TTL_MINUTES = 10;
 const ACTIVE_STATUSES = ['pending', 'sent'];
 
 /**
@@ -77,37 +76,23 @@ export const sendResetCode = async (req, res) => {
       return res.status(400).json({ success: false, message: 'Akun pemohon tidak aktif' });
     }
 
-    const code = String(Math.floor(100000 + Math.random() * 900000));
-    const now = new Date().toISOString();
-    const expiresAt = new Date(Date.now() + OTP_TTL_MINUTES * 60 * 1000).toISOString();
+    const lastSent = record.sent_at ? new Date(record.sent_at).getTime() : 0;
+    const waitMs = RESEND_COOLDOWN_SECONDS * 1000 - (Date.now() - lastSent);
+    if (waitMs > 0) {
+      return res.status(429).json({
+        success: false,
+        message: `Tunggu ${Math.ceil(waitMs / 1000)} detik sebelum mengirim ulang kode`,
+      });
+    }
 
-    record.code_hash = bcrypt.hashSync(code, 10);
-    record.attempts = 0;
-    record.status = 'sent';
-    record.sent_at = now;
-    record.expires_at = expiresAt;
-    record.updated_at = now;
+    const sent = await issueOtp(record, user);
     db.write(data);
     syncPasswordReset(record);
 
-    let messageId = null;
-    try {
-      messageId = await sendPasswordResetOtp({
-        to: record.email,
-        name: record.user_name || user.name,
-        code,
-        minutes: OTP_TTL_MINUTES,
-      });
-    } catch (mailError) {
-      // Email gagal → kembalikan ke pending supaya admin bisa coba lagi
-      record.status = 'pending';
-      record.code_hash = null;
-      record.updated_at = new Date().toISOString();
-      db.write(data);
-      syncPasswordReset(record);
+    if (!sent.ok) {
       return res.status(502).json({
         success: false,
-        message: `Gagal mengirim email ke ${record.email}: ${mailError.message}`,
+        message: `Gagal mengirim email ke ${record.email}: ${sent.error}`,
       });
     }
 
@@ -116,7 +101,7 @@ export const sendResetCode = async (req, res) => {
       entity_id: record.id,
       action: 'send_code',
       title: `Kode verifikasi reset password dikirim ke "${record.email}"`,
-      description: `Berlaku ${OTP_TTL_MINUTES} menit • Email message-id: ${messageId}`,
+      description: `Berlaku ${OTP_TTL_MINUTES} menit • Email message-id: ${sent.messageId}`,
       actor: req.user,
     });
 

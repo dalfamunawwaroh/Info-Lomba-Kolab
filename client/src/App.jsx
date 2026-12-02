@@ -23,6 +23,7 @@ import DetailUserAdminPage from '@/pages/admin/DetailUserAdminPage';
 import StudentActivityPage from '@/pages/admin/StudentActivityPage';
 import AssignDosenPage from '@/pages/admin/AssignDosenPage';
 import SoloRegistrationsPage from '@/pages/admin/SoloRegistrationsPage';
+import AdminResetPasswordPage from '@/pages/admin/ResetPasswordPage';
 
 // Dosen Pages
 import DosenDashboardPage from '@/pages/dosen/DashboardPage';
@@ -139,6 +140,7 @@ function AppRoutes() {
         <Route path="activities" element={<StudentActivityPage />} />
         <Route path="submissions" element={<PengajuanPage />} />
         <Route path="broadcast" element={<BroadcastPage />} />
+        <Route path="resets" element={<AdminResetPasswordPage />} />
         <Route path="directory" element={<Navigate to="/admin/users" replace />} />
         <Route path="profile" element={<ProfilePage />} />
         <Route path="profile/:id" element={<ProfilePage />} />

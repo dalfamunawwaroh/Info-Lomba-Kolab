@@ -3,7 +3,7 @@ import { useAuth } from '@/hooks/useAuth';
 import {
   LayoutDashboard, Users, Building2, Trophy, UsersRound, Activity,
   FileText, ClipboardList, History, ChevronLeft, ChevronRight, LogOut, X, Send, Megaphone, UserCog,
-  UserPlus, GraduationCap, UserCircle2,
+  UserPlus, GraduationCap, UserCircle2, KeyRound,
 } from 'lucide-react';
 import useUIStore from '@/store/uiStore';
 import { getInitials } from '@/utils/helpers';
@@ -22,6 +22,7 @@ const adminMenu = [
   { section: 'Operasional' },
   { to: '/admin/submissions', icon: ClipboardList, label: 'Pengajuan' },
   { to: '/admin/broadcast', icon: Megaphone, label: 'Broadcast' },
+  { to: '/admin/resets', icon: KeyRound, label: 'Reset Password' },
 ];
 
 const dosenMenu = [

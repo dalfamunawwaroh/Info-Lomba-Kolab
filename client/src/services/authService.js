@@ -34,8 +34,13 @@ const authService = {
   },
 
   // Langkah 3: user masukkan kode verifikasi dari email + password baru
-  async resetPassword({ email, code, password }) {
-    const res = await api.post('/auth/reset-password', { email, code, password });
+  async verifyResetCode({ email, code }) {
+    const res = await api.post('/auth/verify-reset-code', { email, code });
+    return res.data;
+  },
+
+  async resetPassword({ email, reset_token, password }) {
+    const res = await api.post('/auth/reset-password', { email, reset_token, password });
     return res.data;
   },
 };

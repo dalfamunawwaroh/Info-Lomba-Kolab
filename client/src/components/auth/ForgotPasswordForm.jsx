@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { Mail, ArrowLeft, ArrowRight, CheckCircle2, ShieldCheck, KeyRound, Clock } from 'lucide-react';
+import { Mail, ArrowLeft, ArrowRight, CheckCircle2, ShieldCheck, KeyRound, Clock, AlertCircle } from 'lucide-react';
 import { Button } from '@/components/common/Button';
 import { validateEmail } from '@/utils/validators';
 import authService from '@/services/authService';
@@ -11,6 +11,7 @@ function ForgotPasswordForm() {
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
   const [sent, setSent] = useState(false);
+  const [mailFailed, setMailFailed] = useState(false);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -19,7 +20,8 @@ function ForgotPasswordForm() {
     setError('');
     setLoading(true);
     try {
-      await authService.requestPasswordReset(email.trim());
+      const res = await authService.requestPasswordReset(email.trim());
+      setMailFailed(res?.mail_sent === false);
       setSent(true);
     } catch (err) {
       setError(err.response?.data?.message || 'Gagal mengirim permintaan. Coba lagi.');
@@ -34,19 +36,37 @@ function ForgotPasswordForm() {
         <div className="w-14 h-14 rounded-2xl bg-emerald-100 flex items-center justify-center mx-auto mb-4 animate-bounce-in">
           <CheckCircle2 className="w-7 h-7 text-emerald-600" />
         </div>
-        <h2 className="text-xl font-bold text-slate-900 mb-2 tracking-tight">Permintaan Diterima</h2>
-        <p className="text-xs sm:text-sm text-slate-600 mb-3 leading-relaxed">
-          Jika email <span className="font-semibold text-slate-900">{email}</span> terdaftar di sistem, permintaan
-          reset password kamu sudah masuk dan <b>menunggu verifikasi admin</b>.
-        </p>
+        <h2 className="text-xl font-bold text-slate-900 mb-2 tracking-tight">
+          {mailFailed ? 'Email Gagal Dikirim' : 'Kode Terkirim'}
+        </h2>
+        {mailFailed ? (
+          <div className="bg-amber-50 border border-amber-200 rounded-xl p-3.5 text-left text-xs text-amber-800 space-y-2 mb-5 max-w-sm mx-auto">
+            <p className="flex items-start gap-2 font-semibold">
+              <AlertCircle size={14} className="shrink-0 mt-0.5" />
+              Sistem gagal mengirim email verifikasi.
+            </p>
+            <p className="pl-6 leading-relaxed">
+              Hubungi admin untuk mengirim kode secara manual, atau coba lagi beberapa saat.
+            </p>
+          </div>
+        ) : (
+          <p className="text-xs sm:text-sm text-slate-600 mb-3 leading-relaxed">
+            Jika email <span className="font-semibold text-slate-900">{email}</span> terdaftar di sistem, kode
+            verifikasi 6 digit sudah dikirim ke kotak masuk kamu.
+          </p>
+        )}
         <div className="bg-slate-50 border border-slate-200/70 rounded-xl p-3.5 text-left text-xs text-slate-600 space-y-2 mb-5 max-w-sm mx-auto">
           <p className="flex items-start gap-2">
+            <Mail size={14} className="text-[#6C1B75] shrink-0 mt-0.5" />
+            Periksa kotak masuk, dan folder <b>Spam</b> bila belum terlihat.
+          </p>
+          <p className="flex items-start gap-2">
             <Clock size={14} className="text-[#6C1B75] shrink-0 mt-0.5" />
-            Admin akan <b>mengirimkan kode verifikasi 6 digit ke email kamu</b>.
+            Kode berlaku <b>10 menit</b> sejak dikirim.
           </p>
           <p className="flex items-start gap-2">
             <KeyRound size={14} className="text-[#6C1B75] shrink-0 mt-0.5" />
-            Setelah kode diterima, masukkan kode + password baru pada halaman berikutnya.
+            Masukkan kode + password baru pada halaman berikutnya.
           </p>
         </div>
         <Button
@@ -76,7 +96,7 @@ function ForgotPasswordForm() {
         </div>
         <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">Lupa Password?</h2>
         <p className="text-xs sm:text-sm text-slate-500 mt-1 leading-relaxed">
-          Masukkan email yang terdaftar. Admin akan memverifikasi permintaan lalu mengirimkan kode verifikasi ke emailmu.
+          Masukkan email yang terdaftar. Kami akan mengirim kode verifikasi 6 digit ke emailmu.
         </p>
       </div>
 
