@@ -222,7 +222,7 @@ export const updateUser = (req, res) => {
       const SELF_ALLOWED_FIELDS = [
         'name', 'email', 'phone', 'address', 'bio', 'position', 'program_studi',
         'tempat_lahir', 'tanggal_lahir', 'instagram', 'linkedin',
-        'foto_pribadi', 'tanda_tangan',
+        'foto_pribadi', 'tanda_tangan', 'avatar',
       ];
       updateData = Object.fromEntries(
         Object.entries(updateData).filter(([key]) => SELF_ALLOWED_FIELDS.includes(key))
@@ -233,6 +233,19 @@ export const updateUser = (req, res) => {
       updateData.password = bcrypt.hashSync(updateData.password, 10);
     } else {
       delete updateData.password;
+    }
+
+    // Foto profil dikirim sebagai data URL base64. Batasi ~400 KB agar
+    // data.json tidak membengkak (klien sudah mengompres sebelum kirim).
+    if (updateData.avatar !== undefined) {
+      const av = updateData.avatar;
+      if (av === null || av === '') {
+        updateData.avatar = null;
+      } else if (typeof av !== 'string' || !/^data:image\/(png|jpe?g|webp|gif);base64,/i.test(av)) {
+        return res.status(400).json({ success: false, message: 'Format foto tidak didukung (gunakan JPG/PNG/WebP)' });
+      } else if (av.length > 400 * 1024 * 1.37) {
+        return res.status(413).json({ success: false, message: 'Ukuran foto terlalu besar (maksimal ~400 KB)' });
+      }
     }
 
     if (updateData.startup_id) {

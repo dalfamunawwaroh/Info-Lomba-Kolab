@@ -68,8 +68,8 @@ function LoginForm() {
               placeholder="nama@email.com"
               value={form.email}
               onChange={(e) => setForm({ ...form, email: e.target.value })}
-              className={`w-full h-11 sm:h-11.5 pl-10 pr-3.5 rounded-xl sm:rounded-2xl border text-xs sm:text-sm transition-all duration-300 focus:outline-none focus:ring-4 focus:ring-[#6C1B75]/10 focus:border-[#6C1B75] focus:bg-white/90 shadow-[inset_0_2px_4px_rgba(0,0,0,0.02)] ${
-                errors.email ? 'border-red-300 bg-red-50/50 text-red-900' : 'border-slate-200/60 bg-white/50 hover:bg-white/80 text-slate-800'
+              className={`w-full h-11 sm:h-12 pl-10 pr-3.5 rounded-xl border text-sm transition-all duration-200 focus:outline-none focus:ring-4 focus:ring-purple-100 focus:border-purple-400 ${
+                errors.email ? 'border-red-300 bg-red-50 text-red-900' : 'border-slate-300 bg-white hover:border-slate-400 text-slate-800 shadow-sm'
               }`}
             />
           </div>
@@ -90,8 +90,8 @@ function LoginForm() {
               placeholder="Masukkan password"
               value={form.password}
               onChange={(e) => setForm({ ...form, password: e.target.value })}
-              className={`w-full h-11 sm:h-11.5 pl-10 pr-10 rounded-xl sm:rounded-2xl border text-xs sm:text-sm transition-all duration-300 focus:outline-none focus:ring-4 focus:ring-[#6C1B75]/10 focus:border-[#6C1B75] focus:bg-white/90 shadow-[inset_0_2px_4px_rgba(0,0,0,0.02)] ${
-                errors.password ? 'border-red-300 bg-red-50/50 text-red-900' : 'border-slate-200/60 bg-white/50 hover:bg-white/80 text-slate-800'
+              className={`w-full h-11 sm:h-12 pl-10 pr-10 rounded-xl border text-sm transition-all duration-200 focus:outline-none focus:ring-4 focus:ring-purple-100 focus:border-purple-400 ${
+                errors.password ? 'border-red-300 bg-red-50 text-red-900' : 'border-slate-300 bg-white hover:border-slate-400 text-slate-800 shadow-sm'
               }`}
             />
             <button

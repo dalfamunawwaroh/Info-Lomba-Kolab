@@ -29,12 +29,17 @@ function RegisterForm() {
   const [showPassword, setShowPassword] = useState(false);
   const [isStartupDropdownOpen, setIsStartupDropdownOpen] = useState(false);
   const dropdownRef = useRef(null);
+  const triggerRef = useRef(null);
+
+  const openDropdown = () => {
+    setIsStartupDropdownOpen((v) => !v);
+  };
 
   useEffect(() => {
     function handleClickOutside(event) {
-      if (dropdownRef.current && !dropdownRef.current.contains(event.target)) {
-        setIsStartupDropdownOpen(false);
-      }
+      const inDropdown = dropdownRef.current?.contains(event.target);
+      const inTrigger = triggerRef.current?.contains(event.target);
+      if (!inDropdown && !inTrigger) setIsStartupDropdownOpen(false);
     }
     document.addEventListener('mousedown', handleClickOutside);
     return () => document.removeEventListener('mousedown', handleClickOutside);
@@ -73,7 +78,6 @@ function RegisterForm() {
     else if (form.nip_nim.trim().length > 30) errs.nip_nim = `${idLabel} maksimal 30 karakter`;
     else if (!/^[A-Za-z0-9.\-/]+$/.test(form.nip_nim.trim()))
       errs.nip_nim = `${idLabel} hanya boleh berisi huruf, angka, titik, garis miring, dan tanda hubung`;
-    if (!form.startup_id) errs.startup_id = 'Startup wajib dipilih';
     setErrors(errs);
     return Object.keys(errs).length === 0;
   };
@@ -132,8 +136,8 @@ function RegisterForm() {
   };
 
   const inputClass = (field) =>
-    `w-full h-11 sm:h-11.5 pl-10 pr-3.5 rounded-xl sm:rounded-2xl border text-xs sm:text-sm transition-all duration-300 focus:outline-none focus:ring-4 focus:ring-[#6C1B75]/10 focus:border-[#6C1B75] focus:bg-white shadow-[inset_0_2px_4px_rgba(0,0,0,0.02)] ${
-      errors[field] ? 'border-red-300 bg-red-50 text-red-900' : 'border-slate-200 bg-slate-50 hover:bg-slate-100/50 text-slate-800'
+    `w-full h-11 sm:h-12 pl-10 pr-3.5 rounded-xl border text-sm transition-all duration-200 focus:outline-none focus:ring-4 focus:ring-purple-100 focus:border-purple-400 focus:bg-white ${
+      errors[field] ? 'border-red-300 bg-red-50 text-red-900' : 'border-slate-300 bg-white hover:border-slate-400 text-slate-800 shadow-sm'
     }`;
 
   return (
@@ -259,11 +263,14 @@ function RegisterForm() {
 
             {(
               <div className="space-y-1 animate-fade-in relative z-20" ref={dropdownRef}>
-                <label className="text-xs font-bold text-slate-700 ml-0.5">Startup</label>
+                <label className="text-xs font-bold text-slate-700 ml-0.5">
+                  Startup <span className="text-slate-400 font-medium">(opsional)</span>
+                </label>
                 <div className="relative">
                   <button
+                    ref={triggerRef}
                     type="button"
-                    onClick={() => setIsStartupDropdownOpen(!isStartupDropdownOpen)}
+                    onClick={openDropdown}
                     className={`w-full h-11 sm:h-11.5 pl-10 pr-4 rounded-xl sm:rounded-2xl border text-left flex items-center justify-between transition-all duration-200 focus:outline-none focus:ring-4 focus:ring-[#6C1B75]/10 focus:border-[#6C1B75] ${
                       errors.startup_id ? 'border-red-300 bg-red-50/50' : 'border-slate-200/60 bg-white/50 hover:bg-white/80'
                     }`}
@@ -271,23 +278,31 @@ function RegisterForm() {
                     <Building2 className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400 group-hover:text-[#6C1B75] transition-colors" />
                     <span className={`text-xs sm:text-sm font-medium ${form.startup_id ? 'text-slate-900 font-semibold' : 'text-slate-500'}`}>
                       {form.startup_id
-                        ? startups.find((s) => String(s.id) === String(form.startup_id))?.name || '-- Pilih Startup --'
-                        : '-- Pilih Startup --'}
+                        ? startups.find((s) => String(s.id) === String(form.startup_id))?.name || 'Tanpa Startup'
+                        : 'Tanpa Startup'}
                     </span>
                     <ChevronDown className={`h-4 w-4 text-slate-400 transition-transform duration-200 ${isStartupDropdownOpen ? 'rotate-180 text-[#6C1B75]' : ''}`} />
                   </button>
 
-                  {/* Floating Dropdown Menu - ALWAYS POP DOWNWARDS */}
+                  {/* Dropdown absolute — tidak perlu portal karena layout sudah full-screen tanpa overflow-hidden */}
                   {isStartupDropdownOpen && (
-                    <div className="absolute top-full mt-1.5 left-0 right-0 z-50 bg-white/95 backdrop-blur-2xl border border-slate-200/80 shadow-2xl rounded-xl sm:rounded-2xl py-1.5 max-h-52 overflow-y-auto animate-in fade-in-50 zoom-in-95">
+                    <div
+                      ref={dropdownRef}
+                      className="absolute z-50 w-full bg-white dark:bg-slate-800 border border-slate-200/80 dark:border-white/10 shadow-2xl rounded-xl sm:rounded-2xl py-1.5 max-h-52 overflow-y-auto animate-in fade-in-50 zoom-in-95 mt-1.5"
+                    >
                       <div
                         onClick={() => {
                           setForm({ ...form, startup_id: '' });
                           setIsStartupDropdownOpen(false);
                         }}
-                        className="px-3.5 py-2 text-xs sm:text-sm text-slate-400 hover:bg-slate-100 cursor-pointer font-medium"
+                        className={`px-3.5 py-2 text-xs sm:text-sm font-medium cursor-pointer flex items-center justify-between ${
+                          !form.startup_id
+                            ? 'bg-purple-50 dark:bg-purple-500/20 text-[#6C1B75] dark:text-purple-200'
+                            : 'text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-white/10'
+                        }`}
                       >
-                        -- Pilih Startup --
+                        <span>Tanpa Startup</span>
+                        {!form.startup_id && <CheckCircle2 size={16} className="text-[#6C1B75]" />}
                       </div>
                       {startups.map((s) => {
                         const isSelected = String(form.startup_id) === String(s.id);
@@ -300,8 +315,8 @@ function RegisterForm() {
                             }}
                             className={`px-3.5 py-2.5 text-xs sm:text-sm font-bold flex items-center justify-between cursor-pointer transition-colors ${
                               isSelected
-                                ? 'bg-purple-50 text-[#6C1B75]'
-                                : 'text-slate-700 hover:bg-purple-50/80 hover:text-[#6C1B75]'
+                                ? 'bg-purple-50 dark:bg-purple-500/20 text-[#6C1B75] dark:text-purple-200'
+                                : 'text-slate-700 dark:text-slate-200 hover:bg-purple-50/80 dark:hover:bg-white/10 hover:text-[#6C1B75] dark:hover:text-purple-200'
                             }`}
                           >
                             <span>{s.name}</span>

@@ -1,6 +1,6 @@
 import { useState, useEffect, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Users, Building2, Trophy, GraduationCap, BookUser, ShieldCheck } from 'lucide-react';
+import { Users, Building2, Trophy, GraduationCap } from 'lucide-react';
 import directoryService from '@/services/directoryService';
 import startupService from '@/services/startupService';
 import { Pagination } from '@/components/common/Pagination';
@@ -8,14 +8,11 @@ import { useAuth } from '@/hooks/useAuth';
 import { useDebounce } from '@/hooks/useDebounce';
 import { ROLE_LABELS } from '@/utils/constants';
 import {
-  PageHeader, Panel, Pill, Avatar, EmptyBlock, FilterTabs, SearchField, SelectField, SkeletonBlocks,
+  PageHeader, Panel, Pill, Avatar, EmptyBlock, SearchField, SelectField, SkeletonBlocks,
 } from '@/components/user/UserUI';
 
-const ROLE_STYLE = {
-  mahasiswa: ['purple', GraduationCap],
-  dosen: ['emerald', BookUser],
-  admin: ['blue', ShieldCheck],
-};
+// Direktori hanya berisi mahasiswa, jadi badge role selalu mahasiswa.
+const ROLE_STYLE = { mahasiswa: ['purple', GraduationCap] };
 
 export default function DirektoriPage() {
   const [directory, setDirectory] = useState([]);
@@ -25,7 +22,6 @@ export default function DirektoriPage() {
   const [totalPages, setTotalPages] = useState(1);
   const [total, setTotal] = useState(0);
   const [search, setSearch] = useState('');
-  const [roleFilter, setRoleFilter] = useState('');
   const [startupFilter, setStartupFilter] = useState('');
   const [activity, setActivity] = useState('');
   const debounced = useDebounce(search, 300);
@@ -35,9 +31,10 @@ export default function DirektoriPage() {
   const load = useCallback(async () => {
     setLoading(true);
     try {
-      const params = { page, limit: 18 };
+      // Direktori = daftar calon teman setim, jadi hanya mahasiswa.
+      // Dosen & admin tidak relevan untuk konteks "cari teman setim".
+      const params = { page, limit: 18, role: 'mahasiswa' };
       if (debounced) params.search = debounced;
-      if (roleFilter) params.role = roleFilter;
       if (startupFilter) params.startup_id = startupFilter;
       const res = await directoryService.getDirectory(params);
       setDirectory(res.data || []);
@@ -48,10 +45,10 @@ export default function DirektoriPage() {
     } finally {
       setLoading(false);
     }
-  }, [page, debounced, roleFilter, startupFilter]);
+  }, [page, debounced, startupFilter]);
 
   useEffect(() => { load(); }, [load]);
-  useEffect(() => { setPage(1); }, [debounced, roleFilter, startupFilter]);
+  useEffect(() => { setPage(1); }, [debounced, startupFilter]);
   useEffect(() => {
     startupService.getStartups().then((res) => setStartups(res.data || [])).catch(() => {});
   }, []);
@@ -74,29 +71,17 @@ export default function DirektoriPage() {
         subtitle="Cari teman setim yang available, lihat siapa yang sedang aktif berlomba."
       />
 
-      <div className="space-y-4">
-        <div className="flex flex-col lg:flex-row gap-3">
-          <SearchField value={search} onChange={setSearch} placeholder="Cari nama, email, atau NIM..." className="flex-1" />
-          <SelectField value={startupFilter} onChange={setStartupFilter} className="lg:w-56">
-            <option value="">Semua Startup</option>
-            {startups.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}
-          </SelectField>
-          <SelectField value={activity} onChange={setActivity} className="lg:w-56">
-            <option value="">Semua Status</option>
-            <option value="active">Sedang ikut lomba</option>
-            <option value="idle">Tidak ikut lomba (available)</option>
-          </SelectField>
-        </div>
-        <FilterTabs
-          value={roleFilter}
-          onChange={setRoleFilter}
-          items={[
-            { value: '', label: 'Semua' },
-            { value: 'mahasiswa', label: 'Mahasiswa' },
-            { value: 'dosen', label: 'Dosen' },
-            { value: 'admin', label: 'Admin' },
-          ]}
-        />
+      <div className="flex flex-col lg:flex-row gap-3">
+        <SearchField value={search} onChange={setSearch} placeholder="Cari nama, email, atau NIM..." className="flex-1" />
+        <SelectField value={startupFilter} onChange={setStartupFilter} className="lg:w-56">
+          <option value="">Semua Startup</option>
+          {startups.map((s) => <option key={s.id} value={s.id}>{s.name}</option>)}
+        </SelectField>
+        <SelectField value={activity} onChange={setActivity} className="lg:w-56">
+          <option value="">Semua Status</option>
+          <option value="active">Sedang ikut lomba</option>
+          <option value="idle">Tidak ikut lomba (available)</option>
+        </SelectField>
       </div>
 
       {loading ? (

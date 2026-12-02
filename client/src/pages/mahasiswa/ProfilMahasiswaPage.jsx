@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import {
   Mail, Phone, Building2, CalendarDays, GraduationCap, AtSign, Briefcase, Pencil, Save, X, Trophy,
-  PlayCircle, CheckCircle2, CalendarClock, UsersRound, Crown, UserCheck, IdCard, ArrowUpRight, Hourglass, BadgeCheck,
+  PlayCircle, CheckCircle2, CalendarClock, UsersRound, Crown, UserCheck, IdCard, ArrowUpRight, Hourglass, BadgeCheck, Camera, Trash2,
 } from 'lucide-react';
 import userService from '@/services/userService';
 import historyService from '@/services/historyService';
@@ -16,6 +16,33 @@ import {
 } from '@/components/user/UserUI';
 
 const EDITABLE = ['name', 'phone', 'program_studi', 'bio', 'instagram', 'linkedin'];
+
+/**
+ * Kompres & ubah file gambar jadi data URL. Foto profil tidak perlu resolusi
+ * penuh — 320px & kualitas 0.8 sudah tajam dan menjaga data.json tetap kecil.
+ */
+const fileToAvatarDataUrl = (file, maxSize = 320, quality = 0.8) =>
+  new Promise((resolve, reject) => {
+    if (!file.type.startsWith('image/')) return reject(new Error('File harus berupa gambar'));
+    const reader = new FileReader();
+    reader.onerror = () => reject(new Error('Gagal membaca file'));
+    reader.onload = () => {
+      const img = new Image();
+      img.onerror = () => reject(new Error('Gambar tidak valid'));
+      img.onload = () => {
+        const scale = Math.min(1, maxSize / Math.max(img.width, img.height));
+        const w = Math.round(img.width * scale);
+        const h = Math.round(img.height * scale);
+        const canvas = document.createElement('canvas');
+        canvas.width = w;
+        canvas.height = h;
+        canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+        resolve(canvas.toDataURL('image/jpeg', quality));
+      };
+      img.src = reader.result;
+    };
+    reader.readAsDataURL(file);
+  });
 
 const linkify = (v, base) => {
   if (!v) return null;
@@ -37,6 +64,8 @@ export default function ProfilMahasiswaPage() {
   const [editing, setEditing] = useState(false);
   const [form, setForm] = useState({});
   const [saving, setSaving] = useState(false);
+  const [avatarPreview, setAvatarPreview] = useState(null);
+  const [uploadingAvatar, setUploadingAvatar] = useState(false);
 
   useEffect(() => {
     setLoading(true);
@@ -52,8 +81,46 @@ export default function ProfilMahasiswaPage() {
 
   const startEdit = () => {
     setForm(Object.fromEntries(EDITABLE.map((k) => [k, profile?.[k] || ''])));
+    setAvatarPreview(profile?.avatar || null);
     setEditing(true);
     setTab('about');
+  };
+
+  /** Simpan foto segera setelah dipilih (tanpa menunggu tombol Simpan). */
+  const handleAvatarPick = async (e) => {
+    const file = e.target.files?.[0];
+    e.target.value = ''; // agar file yang sama bisa dipilih ulang
+    if (!file) return;
+    if (file.size > 5 * 1024 * 1024) {
+      return addToast({ type: 'error', message: 'Ukuran file maksimal 5 MB' });
+    }
+    setUploadingAvatar(true);
+    try {
+      const dataUrl = await fileToAvatarDataUrl(file);
+      const res = await userService.updateUser(userId, { avatar: dataUrl });
+      const next = res?.data?.avatar ?? dataUrl;
+      setProfile((p) => ({ ...p, avatar: next }));
+      setAvatarPreview(next);
+      addToast({ type: 'success', message: 'Foto profil diperbarui' });
+    } catch (err) {
+      addToast({ type: 'error', message: err.response?.data?.message || err.message || 'Gagal mengunggah foto' });
+    } finally {
+      setUploadingAvatar(false);
+    }
+  };
+
+  const removeAvatar = async () => {
+    setUploadingAvatar(true);
+    try {
+      await userService.updateUser(userId, { avatar: null });
+      setProfile((p) => ({ ...p, avatar: null }));
+      setAvatarPreview(null);
+      addToast({ type: 'success', message: 'Foto profil dihapus' });
+    } catch (err) {
+      addToast({ type: 'error', message: err.response?.data?.message || 'Gagal menghapus foto' });
+    } finally {
+      setUploadingAvatar(false);
+    }
   };
 
   const save = async (e) => {
@@ -118,8 +185,37 @@ export default function ProfilMahasiswaPage() {
         </div>
         <div className="px-6 md:px-10 pb-7">
           <div className="flex flex-col md:flex-row md:items-start gap-5">
-            <div className="-mt-14 md:-mt-16 w-28 h-28 md:w-32 md:h-32 rounded-[32px] bg-gradient-to-br from-purple-600 to-indigo-700 flex items-center justify-center text-white text-4xl font-black ring-[6px] ring-white dark:ring-[#131620] shadow-xl shrink-0 relative z-10">
-              {(profile.name || '?').split(' ').map((w) => w[0]).join('').slice(0, 2).toUpperCase()}
+            <div className="relative -mt-14 md:-mt-16 w-28 h-28 md:w-32 md:h-32 shrink-0 z-10">
+              <div className="w-full h-full rounded-[32px] overflow-hidden bg-gradient-to-br from-purple-600 to-indigo-700 flex items-center justify-center text-white text-4xl font-black ring-[6px] ring-white dark:ring-[#131620] shadow-xl">
+                {profile.avatar ? (
+                  <img src={profile.avatar} alt={profile.name} className="w-full h-full object-cover" />
+                ) : (
+                  (profile.name || '?').split(' ').map((w) => w[0]).join('').slice(0, 2).toUpperCase()
+                )}
+              </div>
+              {isOwn && (
+                <>
+                  <label
+                    htmlFor="avatar-input"
+                    title="Ganti foto profil"
+                    className="absolute -bottom-1 -right-1 w-9 h-9 rounded-full bg-[#6C1B75] hover:bg-[#5a1663] text-white flex items-center justify-center shadow-lg cursor-pointer ring-[3px] ring-white dark:ring-[#131620] transition-colors"
+                  >
+                    {uploadingAvatar ? (
+                      <span className="h-4 w-4 border-2 border-white/40 border-t-white rounded-full animate-spin" />
+                    ) : (
+                      <Camera size={16} />
+                    )}
+                  </label>
+                  <input
+                    id="avatar-input"
+                    type="file"
+                    accept="image/png,image/jpeg,image/webp"
+                    className="hidden"
+                    onChange={handleAvatarPick}
+                    disabled={uploadingAvatar}
+                  />
+                </>
+              )}
             </div>
             <div className="flex-1 min-w-0 md:pt-5">
               <div className="flex flex-wrap items-center gap-2">
@@ -214,6 +310,41 @@ export default function ProfilMahasiswaPage() {
             <Panel>
               <PanelTitle icon={Pencil} title="Edit Profil" subtitle="Email, NIM, dan startup hanya bisa diubah oleh admin" />
               <form onSubmit={save} className="space-y-5">
+                <div className="flex items-center gap-4 p-4 rounded-2xl bg-slate-50 dark:bg-white/5 border border-slate-200/70 dark:border-white/10">
+                  <div className="w-16 h-16 rounded-2xl overflow-hidden shrink-0 bg-gradient-to-br from-purple-600 to-indigo-700 flex items-center justify-center text-white text-xl font-black">
+                    {avatarPreview ? (
+                      <img src={avatarPreview} alt="Foto profil" className="w-full h-full object-cover" />
+                    ) : (
+                      (profile.name || '?').split(' ').map((w) => w[0]).join('').slice(0, 2).toUpperCase()
+                    )}
+                  </div>
+                  <div className="flex-1 min-w-0">
+                    <p className="text-[13px] font-bold text-slate-800 dark:text-slate-100">Foto Profil</p>
+                    <p className="text-[12px] font-medium text-slate-500 dark:text-slate-400 mt-0.5">
+                      JPG, PNG, atau WebP. Otomatis dikompres.
+                    </p>
+                    <div className="flex items-center gap-2 mt-2">
+                      <label
+                        htmlFor="avatar-input"
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#6C1B75] hover:bg-[#5a1663] text-white text-[12px] font-bold cursor-pointer transition-colors"
+                      >
+                        <Camera size={13} />
+                        {uploadingAvatar ? 'Mengunggah...' : avatarPreview ? 'Ganti Foto' : 'Unggah Foto'}
+                      </label>
+                      {avatarPreview && (
+                        <button
+                          type="button"
+                          onClick={removeAvatar}
+                          disabled={uploadingAvatar}
+                          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-white/15 text-slate-600 dark:text-slate-300 hover:text-red-600 hover:border-red-200 dark:hover:text-red-400 text-[12px] font-bold transition-colors disabled:opacity-50"
+                        >
+                          <Trash2 size={13} />
+                          Hapus
+                        </button>
+                      )}
+                    </div>
+                  </div>
+                </div>
                 <div className="grid md:grid-cols-2 gap-5">
                   <div>
                     <FieldLabel>Nama Lengkap</FieldLabel>

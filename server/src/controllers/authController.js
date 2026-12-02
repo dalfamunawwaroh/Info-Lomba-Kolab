@@ -158,11 +158,12 @@ export const register = (req, res) => {
       });
     }
 
-    const startup = data.startups.find((s) => s.id === Number(startup_id));
-    if (!startup_id || !startup) {
+    // Startup opsional: user boleh mendaftar tanpa startup.
+    const startup = startup_id ? data.startups.find((s) => s.id === Number(startup_id)) : null;
+    if (startup_id && !startup) {
       return res.status(400).json({
         success: false,
-        message: 'Startup wajib dipilih',
+        message: 'Startup yang dipilih tidak ditemukan',
       });
     }
     const hashedPassword = bcrypt.hashSync(password, 10);
@@ -175,8 +176,8 @@ export const register = (req, res) => {
       role: role || 'mahasiswa',
       nip_nim: trimmedNim,
       phone: phone || '',
-      startup_id: startup.id,
-      startup_name: startup.name,
+      startup_id: startup ? startup.id : null,
+      startup_name: startup ? startup.name : null,
       status: 'active',
       avatar: null,
       created_at: new Date().toISOString(),
