@@ -297,6 +297,8 @@ const getInitialData = () => {
       }
     ],
     messages: [],
+    advisor_schedules: [],
+    notification_reads: {},
   };
 };
 

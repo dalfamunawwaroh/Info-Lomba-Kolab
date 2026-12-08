@@ -6,12 +6,13 @@ import historyService from '@/services/historyService';
 import { 
   User, Lock, Bell, Award, Camera, CheckCircle2, ShieldCheck, 
   KeyRound, Smartphone, Globe, Mail, Phone, BookOpen, Save, 
-  Sparkles, Sun, Moon, ExternalLink, RefreshCw, AlertCircle
+  Sparkles, Sun, Moon, ExternalLink, RefreshCw, AlertCircle, Upload
 } from 'lucide-react';
 import { StatusBadge } from '@/components/common/StatusBadge';
 import { LoadingSpinner } from '@/components/common/LoadingSpinner';
 import { ROLE_LABELS, STATUS_LABELS } from '@/utils/constants';
 import { formatDate, getInitials, skillsToText } from '@/utils/helpers';
+import { fileToAvatarDataUrl } from '@/utils/avatar';
 import useUIStore from '@/store/uiStore';
 
 export default function ProfilePage() {
@@ -27,6 +28,7 @@ export default function ProfilePage() {
   const [historyData, setHistoryData] = useState(null);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
+  const [uploadingAvatar, setUploadingAvatar] = useState(false);
 
   // Form State Edit Profile
   const [formData, setFormData] = useState({
@@ -115,6 +117,29 @@ export default function ProfilePage() {
     load();
   }, [userId, currentUser]);
 
+  /** Unggah / ambil foto profil: kompres di klien lalu simpan ke server. */
+  const handleAvatarPick = async (e) => {
+    const file = e.target.files?.[0];
+    e.target.value = '';
+    if (!file) return;
+    if (file.size > 5 * 1024 * 1024) {
+      return addToast({ type: 'error', message: 'Ukuran file maksimal 5 MB' });
+    }
+    setUploadingAvatar(true);
+    try {
+      const dataUrl = await fileToAvatarDataUrl(file);
+      const res = await userService.updateUser(userId, { avatar: dataUrl });
+      const next = res?.data?.avatar ?? dataUrl;
+      setProfile((prev) => ({ ...prev, avatar: next }));
+      if (isOwnProfile) updateUser({ ...currentUser, avatar: next });
+      addToast({ type: 'success', message: 'Foto profil diperbarui' });
+    } catch (err) {
+      addToast({ type: 'error', message: err.response?.data?.message || err.message || 'Gagal mengunggah foto' });
+    } finally {
+      setUploadingAvatar(false);
+    }
+  };
+
   const handleSaveProfile = async (e) => {
     e.preventDefault();
     setSaving(true);
@@ -166,17 +191,53 @@ export default function ProfilePage() {
           <div className="flex flex-col sm:flex-row items-center sm:items-start gap-6 text-center sm:text-left">
             {/* Avatar with Upload trigger */}
             <div className="relative group">
-              <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-3xl bg-gradient-to-br from-purple-500 to-indigo-600 flex items-center justify-center text-white text-3xl font-extrabold shadow-2xl border-4 border-white/20 shrink-0">
-                {getInitials(profile.name)}
+              <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-3xl bg-gradient-to-br from-purple-500 to-indigo-600 flex items-center justify-center text-white text-3xl font-extrabold shadow-2xl border-4 border-white/20 shrink-0 overflow-hidden">
+                {profile.avatar ? (
+                  <img src={profile.avatar} alt={profile.name} className="w-full h-full object-cover" />
+                ) : (
+                  getInitials(profile.name)
+                )}
               </div>
               {isOwnProfile && (
-                <button 
-                  onClick={() => addToast({ type: 'info', message: 'Pilih foto profil baru dari galeri' })}
-                  className="absolute bottom-0 right-0 p-2.5 rounded-xl bg-purple-600 text-white shadow-lg border-2 border-slate-900 hover:bg-purple-700 transition-transform hover:scale-110"
-                  title="Ubah Foto Profil"
-                >
-                  <Camera size={16} />
-                </button>
+                <>
+                  <input
+                    id="admin-avatar-input"
+                    type="file"
+                    accept="image/png,image/jpeg,image/webp"
+                    className="hidden"
+                    onChange={handleAvatarPick}
+                    disabled={uploadingAvatar}
+                  />
+                  <input
+                    id="admin-avatar-camera"
+                    type="file"
+                    accept="image/*"
+                    capture="user"
+                    className="hidden"
+                    onChange={handleAvatarPick}
+                    disabled={uploadingAvatar}
+                  />
+                  <div className="absolute -bottom-1 right-0 flex items-center gap-1.5">
+                    <label
+                      htmlFor="admin-avatar-camera"
+                      className={`p-2.5 rounded-xl bg-purple-600 text-white shadow-lg border-2 border-slate-900 hover:bg-purple-700 transition-transform hover:scale-110 ${uploadingAvatar ? 'opacity-60 pointer-events-none' : 'cursor-pointer'}`}
+                      title="Ambil foto dengan kamera"
+                    >
+                      {uploadingAvatar ? (
+                        <span className="block h-4 w-4 border-2 border-white/40 border-t-white rounded-full animate-spin" />
+                      ) : (
+                        <Camera size={16} />
+                      )}
+                    </label>
+                    <label
+                      htmlFor="admin-avatar-input"
+                      className={`p-2.5 rounded-xl bg-white/15 backdrop-blur-md text-white shadow-lg border-2 border-slate-900 hover:bg-white/25 transition-transform hover:scale-110 ${uploadingAvatar ? 'opacity-60 pointer-events-none' : 'cursor-pointer'}`}
+                      title="Unggah foto dari galeri"
+                    >
+                      <Upload size={16} />
+                    </label>
+                  </div>
+                </>
               )}
             </div>
 

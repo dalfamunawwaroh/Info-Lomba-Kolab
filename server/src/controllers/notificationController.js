@@ -1,6 +1,13 @@
 import { db } from '../db/index.js';
 import { isAdvisorOf } from '../utils/advisorHelpers.js';
 
+/** Ambil daftar id notifikasi yang sudah dibaca oleh user. */
+const getReadIds = (data, userId) => {
+  const store = data.notification_reads || {};
+  const ids = store[String(userId)];
+  return Array.isArray(ids) ? ids : [];
+};
+
 /** Notifikasi hasil keputusan admin atas pengajuan milik user (dosen). */
 const buildDosenSubmissionNotifs = (data, userId) => {
   const out = [];
@@ -196,6 +203,12 @@ export const getNotifications = (req, res) => {
       notifications.push(...buildLeaderAdvisorNotifs(data, userId));
     }
 
+    // Terapkan status "sudah dibaca" yang tersimpan untuk user ini.
+    const readIds = new Set(getReadIds(data, userId));
+    for (const n of notifications) {
+      if (readIds.has(n.id)) n.read = true;
+    }
+
     // Sort by date descending
     notifications.sort((a, b) => new Date(b.date) - new Date(a.date));
 
@@ -207,8 +220,52 @@ export const getNotifications = (req, res) => {
   }
 };
 
+/** Tandai satu notifikasi (atau semua) sudah dibaca dan simpan permanen. */
+export const markRead = (req, res) => {
+  try {
+    const userId = req.user?.id;
+    const { id } = req.params;
+    const data = db.read();
+    data.notification_reads = data.notification_reads || {};
+    const key = String(userId);
+    const current = new Set(getReadIds(data, userId));
+    if (id) current.add(id);
+    data.notification_reads[key] = [...current];
+    db.write(data);
+    return res.json({ success: true, message: 'Notifikasi ditandai sudah dibaca' });
+  } catch (error) {
+    return res.status(500).json({ success: false, message: error.message });
+  }
+};
+
 export const markAllRead = (req, res) => {
   try {
+    const userId = req.user?.id;
+    const data = db.read();
+    data.notification_reads = data.notification_reads || {};
+
+    // Kumpulkan seluruh id notifikasi yang saat ini relevan untuk user ini.
+    const prevUser = req.user;
+    let ids = [];
+    try {
+      // Bangun ulang daftar notifikasi memakai logika yang sama dengan getNotifications.
+      const fakeReq = { user: prevUser };
+      let captured = null;
+      const fakeRes = {
+        json: (payload) => {
+          captured = payload?.data?.notifications || [];
+          return payload;
+        },
+        status: () => fakeRes,
+      };
+      getNotifications(fakeReq, fakeRes);
+      ids = captured.map((n) => n.id);
+    } catch {
+      ids = [];
+    }
+
+    data.notification_reads[String(userId)] = ids;
+    db.write(data);
     return res.json({ success: true, message: 'Semua notifikasi ditandai sudah dibaca' });
   } catch (error) {
     return res.status(500).json({ success: false, message: error.message });

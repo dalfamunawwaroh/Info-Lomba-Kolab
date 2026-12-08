@@ -25,14 +25,19 @@ export function formatRelativeTime(date) {
 }
 
 /**
- * Cek apakah deadline sudah lewat
+ * Cek apakah deadline sudah lewat.
+ * Deadline bertipe tanggal saja (YYYY-MM-DD) dihitung berlaku sampai AKHIR hari itu,
+ * supaya lomba yang masih bisa didaftar hari ini tidak langsung dianggap "Ditutup".
  * @param {string|Date} deadline
  * @returns {boolean}
  */
 export function isDeadlinePassed(deadline) {
   if (!deadline) return false;
   const d = typeof deadline === 'string' ? parseISO(deadline) : deadline;
-  return isPast(d);
+  if (Number.isNaN(d.getTime())) return false;
+  const end = new Date(d);
+  end.setHours(23, 59, 59, 999);
+  return isPast(end);
 }
 
 /**

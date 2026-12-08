@@ -51,6 +51,16 @@ export default function NotifikasiPage() {
     setItems((prev) => prev.map((n) => ({ ...n, read: true })));
   };
 
+  /** Klik notifikasi: tandai sudah dibaca dulu, baru navigasi ke link-nya. */
+  const handleItemClick = (n, e) => {
+    if (!n.read) {
+      notificationService.markRead(n.id).catch(() => {});
+      setItems((prev) => prev.map((x) => (x.id === n.id ? { ...x, read: true } : x)));
+    }
+    // Link tetap bekerja normal (navigasi), tapi item sudah ditandai dibaca.
+    if (!n.link && e) e.preventDefault();
+  };
+
   return (
     <div className="space-y-8 pb-12 animate-fade-in-up">
       <PageHeader
@@ -89,7 +99,8 @@ export default function NotifikasiPage() {
                       <Wrapper
                         key={n.id}
                         {...(n.link ? { to: n.link } : {})}
-                        className={cn('group flex items-start gap-4 p-5 md:p-6 transition-colors', n.link && 'hover:bg-slate-50 dark:hover:bg-white/[0.03]', !n.read && 'bg-purple-500/[0.04]')}
+                        onClick={(e) => handleItemClick(n, e)}
+                        className={cn('group flex items-start gap-4 p-5 md:p-6 transition-colors cursor-pointer', n.link && 'hover:bg-slate-50 dark:hover:bg-white/[0.03]', !n.read && 'bg-purple-500/[0.04]')}
                       >
                         <div className={cn('w-12 h-12 rounded-2xl border flex items-center justify-center shrink-0', ICON_TONES[cfg.tone])}><cfg.icon size={20} /></div>
                         <div className="flex-1 min-w-0">

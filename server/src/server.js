@@ -9,6 +9,7 @@ import { reconcileMySQL } from './db/sync.js';
 import authRoutes from './routes/authRoutes.js';
 import userRoutes from './routes/userRoutes.js';
 import startupRoutes from './routes/startupRoutes.js';
+import scheduleRoutes from './routes/scheduleRoutes.js';
 import competitionRoutes from './routes/competitionRoutes.js';
 import teamRoutes from './routes/teamRoutes.js';
 import submissionRoutes from './routes/submissionRoutes.js';
@@ -53,6 +54,7 @@ app.get('/api/v1/health', (req, res) => {
 app.use('/api/v1/auth', authRoutes);
 app.use('/api/v1/users', userRoutes);
 app.use('/api/v1/startups', startupRoutes);
+app.use('/api/v1/schedules', scheduleRoutes);
 app.use('/api/v1/competitions', competitionRoutes);
 app.use('/api/v1/teams', teamRoutes);
 app.use('/api/v1/submissions', submissionRoutes);

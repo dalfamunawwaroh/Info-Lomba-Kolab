@@ -347,7 +347,7 @@ export default function ManageTimPage() {
 
   const filteredTeams = useMemo(() => {
     const q = search.trim().toLowerCase();
-    return teams.filter((t) => {
+    const list = teams.filter((t) => {
       const matchComp = !selectedComp || t.competition_id === Number(selectedComp);
       const matchSearch =
         !q ||
@@ -355,6 +355,12 @@ export default function ManageTimPage() {
         (t.leader_name || '').toLowerCase().includes(q) ||
         (t.competition_title || '').toLowerCase().includes(q);
       return matchComp && matchSearch;
+    });
+    // Tim terbaru selalu paling atas
+    return [...list].sort((a, b) => {
+      const ta = new Date(a.created_at || 0).getTime() || Number(a.id) || 0;
+      const tb = new Date(b.created_at || 0).getTime() || Number(b.id) || 0;
+      return tb - ta;
     });
   }, [teams, selectedComp, search]);
 

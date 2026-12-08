@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import {
   Mail, Phone, Building2, CalendarDays, GraduationCap, AtSign, Briefcase, Pencil, Save, X, Trophy,
-  PlayCircle, CheckCircle2, CalendarClock, UsersRound, Crown, UserCheck, IdCard, ArrowUpRight, Hourglass, BadgeCheck, Camera, Trash2,
+  PlayCircle, CheckCircle2, CalendarClock, UsersRound, Crown, UserCheck, IdCard, ArrowUpRight, Hourglass, BadgeCheck, Camera, Trash2, Upload,
 } from 'lucide-react';
 import userService from '@/services/userService';
 import historyService from '@/services/historyService';
@@ -214,6 +214,15 @@ export default function ProfilMahasiswaPage() {
                     onChange={handleAvatarPick}
                     disabled={uploadingAvatar}
                   />
+                  <input
+                    id="avatar-camera-input"
+                    type="file"
+                    accept="image/*"
+                    capture="user"
+                    className="hidden"
+                    onChange={handleAvatarPick}
+                    disabled={uploadingAvatar}
+                  />
                 </>
               )}
             </div>
@@ -323,13 +332,20 @@ export default function ProfilMahasiswaPage() {
                     <p className="text-[12px] font-medium text-slate-500 dark:text-slate-400 mt-0.5">
                       JPG, PNG, atau WebP. Otomatis dikompres.
                     </p>
-                    <div className="flex items-center gap-2 mt-2">
+                    <div className="flex flex-wrap items-center gap-2 mt-2">
                       <label
-                        htmlFor="avatar-input"
-                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#6C1B75] hover:bg-[#5a1663] text-white text-[12px] font-bold cursor-pointer transition-colors"
+                        htmlFor="avatar-camera-input"
+                        className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#6C1B75] hover:bg-[#5a1663] text-white text-[12px] font-bold transition-colors ${uploadingAvatar ? 'opacity-60 pointer-events-none' : 'cursor-pointer'}`}
                       >
                         <Camera size={13} />
-                        {uploadingAvatar ? 'Mengunggah...' : avatarPreview ? 'Ganti Foto' : 'Unggah Foto'}
+                        Ambil Foto
+                      </label>
+                      <label
+                        htmlFor="avatar-input"
+                        className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-300 dark:border-white/15 bg-white dark:bg-white/5 text-slate-700 dark:text-slate-200 hover:border-purple-400 hover:text-purple-700 dark:hover:text-purple-300 text-[12px] font-bold transition-colors ${uploadingAvatar ? 'opacity-60 pointer-events-none' : 'cursor-pointer'}`}
+                      >
+                        <Upload size={13} />
+                        {uploadingAvatar ? 'Mengunggah...' : 'Unggah Foto'}
                       </label>
                       {avatarPreview && (
                         <button

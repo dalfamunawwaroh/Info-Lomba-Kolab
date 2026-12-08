@@ -49,9 +49,18 @@ function RegisterForm() {
     startupService.getStartups()
       .then((res) => {
         const fetched = res?.data || res;
-        if (Array.isArray(fetched) && fetched.length > 0) {
-          setStartups(fetched);
+        if (!Array.isArray(fetched) || fetched.length === 0) return;
+        // Gabungkan dengan daftar default agar opsi tidak pernah menyusut
+        // (mis. API hanya mengembalikan 2 startup karena data baru belum tersinkron).
+        const seen = new Set();
+        const merged = [];
+        for (const s of [...fetched, ...DEFAULT_STARTUPS]) {
+          const key = String(s?.name || '').trim().toLowerCase();
+          if (!key || seen.has(key)) continue;
+          seen.add(key);
+          merged.push(s);
         }
+        setStartups(merged);
       })
       .catch(() => {});
   }, []);

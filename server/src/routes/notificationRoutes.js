@@ -1,5 +1,5 @@
 import { Router } from 'express';
-import { getNotifications, markAllRead } from '../controllers/notificationController.js';
+import { getNotifications, markRead, markAllRead } from '../controllers/notificationController.js';
 import { authenticateToken } from '../middleware/authMiddleware.js';
 
 const router = Router();
@@ -7,5 +7,6 @@ const router = Router();
 router.use(authenticateToken);
 router.get('/', getNotifications);
 router.patch('/read-all', markAllRead);
+router.patch('/:id/read', markRead);
 
 export default router;

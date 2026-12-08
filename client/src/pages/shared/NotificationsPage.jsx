@@ -5,6 +5,7 @@ import {
   CheckCircle2, Calendar, ExternalLink, Inbox
 } from 'lucide-react';
 import notificationService from '@/services/notificationService';
+import useNotificationStore from '@/store/notificationStore';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/common/Card';
 import { Button } from '@/components/common/Button';
 import { Badge } from '@/components/common/Badge';
@@ -22,31 +23,26 @@ const TYPE_CONFIG = {
 };
 
 export default function NotificationsPage() {
-  const [notifications, setNotifications] = useState([]);
-  const [unreadCount, setUnreadCount] = useState(0);
-  const [loading, setLoading] = useState(true);
+  const { notifications, unreadCount, loading, refresh, markAllRead: markAllReadStore, markRead } = useNotificationStore();
   const [filter, setFilter] = useState('all'); // 'all' | 'unread'
   const navigate = useNavigate();
 
   useEffect(() => {
-    notificationService.getNotifications()
-      .then((res) => {
-        setNotifications(res.data?.notifications || []);
-        setUnreadCount(res.data?.unread_count || 0);
-      })
-      .catch(() => setNotifications([]))
-      .finally(() => setLoading(false));
-  }, []);
+    refresh();
+  }, [refresh]);
 
   const filtered = filter === 'unread'
     ? notifications.filter((n) => !n.read)
     : notifications;
 
   const markAllRead = () => {
-    notificationService.markAllRead().then(() => {
-      setNotifications((prev) => prev.map((n) => ({ ...n, read: true })));
-      setUnreadCount(0);
-    }).catch(() => {});
+    markAllReadStore();
+  };
+
+  /** Klik notifikasi: tandai dibaca dulu, lalu navigasi. */
+  const handleClick = (notif) => {
+    if (!notif.read) markRead(notif.id);
+    if (notif.link) navigate(notif.link);
   };
 
   return (
@@ -123,7 +119,7 @@ export default function NotificationsPage() {
                     ? 'bg-white dark:bg-[#131620]/90 border-slate-200/60 dark:border-white/5'
                     : 'bg-purple-50/50 dark:bg-purple-500/5 border-purple-200 dark:border-purple-500/20'
                 }`}
-                onClick={() => notif.link && navigate(notif.link)}
+                onClick={() => handleClick(notif)}
               >
                 <div className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${cfg.color}`}>
                   <Icon size={18} />

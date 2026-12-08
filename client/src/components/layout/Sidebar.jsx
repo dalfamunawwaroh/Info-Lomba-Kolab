@@ -3,7 +3,7 @@ import { useAuth } from '@/hooks/useAuth';
 import {
   LayoutDashboard, Users, Building2, Trophy, UsersRound, Activity,
   FileText, ClipboardList, History, ChevronLeft, ChevronRight, LogOut, X, Send, Megaphone, UserCog,
-  UserPlus, GraduationCap, UserCircle2, KeyRound,
+  UserPlus, GraduationCap, KeyRound,
 } from 'lucide-react';
 import useUIStore from '@/store/uiStore';
 import { getInitials } from '@/utils/helpers';
@@ -50,7 +50,6 @@ const mahasiswaMenu = [
   { to: '/mahasiswa/history', icon: History, label: 'Riwayat' },
   { section: 'Komunitas' },
   { to: '/mahasiswa/directory', icon: Users, label: 'Direktori' },
-  { to: '/mahasiswa/profile', icon: UserCircle2, label: 'Profil Saya', end: true },
 ];
 
 function Sidebar() {

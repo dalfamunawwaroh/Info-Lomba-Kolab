@@ -2,13 +2,15 @@ import { useState, useEffect, useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import {
   Trophy, UsersRound, CalendarClock, ArrowUpRight, PlayCircle, CheckCircle2, UserCheck, Hourglass,
-  Bell, Sparkles, Clock, Award, ChevronRight, Flame, Target, Compass, Inbox,
+  Bell, Sparkles, Clock, Award, ChevronRight, Flame, Target, Compass, Inbox, CalendarDays,
 } from 'lucide-react';
 import { differenceInCalendarDays, parseISO, isValid } from 'date-fns';
 import competitionService from '@/services/competitionService';
 import historyService from '@/services/historyService';
 import myTeamService from '@/services/myTeamService';
 import notificationService from '@/services/notificationService';
+import scheduleService from '@/services/scheduleService';
+import { AdvisorCalendar } from '@/components/dashboard/AdvisorCalendar';
 import { useAuth } from '@/hooks/useAuth';
 import { formatDate, formatRelativeTime } from '@/utils/helpers';
 import { cn } from '@/lib/utils';
@@ -39,6 +41,7 @@ export default function MhsDashboardPage() {
   const [competitions, setCompetitions] = useState([]);
   const [teams, setTeams] = useState([]);
   const [notifications, setNotifications] = useState([]);
+  const [schedules, setSchedules] = useState([]);
 
   useEffect(() => {
     Promise.allSettled([
@@ -46,11 +49,13 @@ export default function MhsDashboardPage() {
       competitionService.getCompetitions(),
       myTeamService.getMyTeams(),
       notificationService.getNotifications(),
-    ]).then(([h, c, t, n]) => {
+      scheduleService.getSchedules(),
+    ]).then(([h, c, t, n, s]) => {
       if (h.status === 'fulfilled') setHistory(h.value.data);
       if (c.status === 'fulfilled') setCompetitions(c.value.data || []);
       if (t.status === 'fulfilled') setTeams(t.value.data?.teams || []);
       if (n.status === 'fulfilled') setNotifications(n.value.data?.notifications || []);
+      if (s.status === 'fulfilled') setSchedules(s.value.data || []);
     }).finally(() => setLoading(false));
   }, [user.id]);
 
@@ -239,8 +244,14 @@ export default function MhsDashboardPage() {
           )}
         </Panel>
 
-        <Panel className="xl:col-span-4">
-          <PanelTitle icon={CalendarClock} tone="amber" title="Agenda" subtitle="Tanggal penting ke depan" />
+        <div className="xl:col-span-4 space-y-6">
+          <Panel>
+            <PanelTitle icon={CalendarDays} tone="purple" title="Kalender Dosen" subtitle="Jadwal bimbingan & konsultasi" />
+            <AdvisorCalendar schedules={schedules} loading={loading} />
+          </Panel>
+
+          <Panel>
+            <PanelTitle icon={CalendarClock} tone="amber" title="Agenda" subtitle="Tanggal penting ke depan" />
           {loading ? (
             <div className="space-y-3">{[0, 1, 2].map((i) => <div key={i} className="h-16 rounded-2xl bg-slate-100 dark:bg-white/5 animate-pulse" />)}</div>
           ) : data.agenda.length === 0 ? (
@@ -267,7 +278,8 @@ export default function MhsDashboardPage() {
               })}
             </ol>
           )}
-        </Panel>
+          </Panel>
+        </div>
       </div>
 
       {/* ── Row 4: rekomendasi + notifikasi ────────────────────── */}

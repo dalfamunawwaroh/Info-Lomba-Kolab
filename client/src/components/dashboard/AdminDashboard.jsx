@@ -55,33 +55,40 @@ function AdminDashboard({ stats, pendingSubmissions }) {
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* Pending Submissions Bento (Spans 2 columns) */}
-        <div className="lg:col-span-2 bg-white dark:bg-[#131620]/90 backdrop-blur-xl rounded-[32px] p-8 shadow-sm dark:shadow-xl border border-slate-200/80 dark:border-white/10">
-          <div className="flex items-center justify-between mb-8">
-            <div className="flex items-center gap-4">
-              <div className="p-3 bg-amber-500/10 dark:bg-amber-500/20 text-amber-600 dark:text-amber-400 border border-amber-500/20 dark:border-amber-500/30 rounded-2xl"><ClipboardList size={24} strokeWidth={2.5} /></div>
-              <h2 className="text-2xl font-black text-slate-800 dark:text-white tracking-tight">Pengajuan Tertunda</h2>
+        <div className="lg:col-span-2 bg-white dark:bg-[#131620]/90 backdrop-blur-xl rounded-[28px] p-5 md:p-6 shadow-sm dark:shadow-xl border border-slate-200/80 dark:border-white/10">
+          <div className="flex items-center justify-between mb-4">
+            <div className="flex items-center gap-3">
+              <div className="p-2.5 bg-amber-500/10 dark:bg-amber-500/20 text-amber-600 dark:text-amber-400 border border-amber-500/20 dark:border-amber-500/30 rounded-xl"><ClipboardList size={18} strokeWidth={2.5} /></div>
+              <div className="flex items-center gap-2">
+                <h2 className="text-lg font-black text-slate-800 dark:text-white tracking-tight">Pengajuan Tertunda</h2>
+                {pendingSubmissions?.length > 0 && (
+                  <span className="text-[11px] font-bold bg-amber-500/15 text-amber-700 dark:text-amber-300 px-2 py-0.5 rounded-full">
+                    {pendingSubmissions.length}
+                  </span>
+                )}
+              </div>
             </div>
-            <Link to="/admin/submissions" className="text-sm font-bold text-amber-600 dark:text-amber-400 hover:underline underline-offset-4">Lihat Semua</Link>
+            <Link to="/admin/submissions" className="text-[13px] font-bold text-amber-600 dark:text-amber-400 hover:underline underline-offset-4">Lihat Semua</Link>
           </div>
-          <div className="space-y-4">
+          <div className="space-y-2 max-h-[280px] overflow-y-auto custom-scrollbar pr-1">
             {pendingSubmissions?.length > 0 ? pendingSubmissions.slice(0,5).map(sub => (
-              <div key={sub.id} className="group flex items-center justify-between p-5 rounded-[20px] border border-slate-200/60 dark:border-white/5 bg-slate-50/80 dark:bg-slate-900/50 hover:bg-white dark:hover:bg-slate-800/80 hover:border-purple-500/30 transition-all duration-300 cursor-pointer">
-                <div className="flex items-center gap-4">
-                  <div className="w-10 h-10 rounded-full bg-slate-200 dark:bg-slate-800 flex items-center justify-center text-slate-700 dark:text-slate-300 font-bold border border-slate-300 dark:border-white/10">
+              <div key={sub.id} className="group flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-xl border border-slate-200/60 dark:border-white/5 bg-slate-50/80 dark:bg-slate-900/50 hover:bg-white dark:hover:bg-slate-800/80 hover:border-purple-500/30 transition-all duration-200 cursor-pointer">
+                <div className="flex items-center gap-3 min-w-0">
+                  <div className="w-8 h-8 rounded-full bg-slate-200 dark:bg-slate-800 flex items-center justify-center text-slate-700 dark:text-slate-300 font-bold text-[12px] border border-slate-300 dark:border-white/10 shrink-0">
                     {sub.team_name?.charAt(0) || 'T'}
                   </div>
-                  <div>
-                    <h3 className="font-bold text-slate-900 dark:text-white group-hover:text-amber-600 dark:group-hover:text-amber-400 transition-colors">{sub.team_name}</h3>
-                    <p className="text-sm font-medium text-slate-500 dark:text-slate-400">{sub.competition_title}</p>
+                  <div className="min-w-0">
+                    <h3 className="text-[13.5px] font-bold text-slate-900 dark:text-white group-hover:text-amber-600 dark:group-hover:text-amber-400 transition-colors truncate">{sub.team_name}</h3>
+                    <p className="text-[12px] font-medium text-slate-500 dark:text-slate-400 truncate">{sub.competition_title}</p>
                   </div>
                 </div>
                 <StatusBadge status={sub.status} labels={STATUS_LABELS} />
               </div>
             )) : (
-              <div className="py-12 flex flex-col items-center text-center">
-                <div className="w-20 h-20 bg-emerald-50 dark:bg-emerald-500/10 border border-emerald-200 dark:border-emerald-500/20 rounded-[24px] flex items-center justify-center text-emerald-500 dark:text-emerald-400 mb-5 shadow-inner"><CheckCircle size={40} /></div>
-                <h3 className="text-lg font-bold text-slate-800 dark:text-white mb-1">Semua Selesai!</h3>
-                <p className="text-slate-500 dark:text-slate-400 font-medium text-sm">Tidak ada pengajuan yang perlu ditinjau saat ini.</p>
+              <div className="py-8 flex flex-col items-center text-center">
+                <div className="w-14 h-14 bg-emerald-50 dark:bg-emerald-500/10 border border-emerald-200 dark:border-emerald-500/20 rounded-2xl flex items-center justify-center text-emerald-500 dark:text-emerald-400 mb-3"><CheckCircle size={26} /></div>
+                <h3 className="text-sm font-bold text-slate-800 dark:text-white mb-0.5">Semua Selesai!</h3>
+                <p className="text-slate-500 dark:text-slate-400 font-medium text-[12.5px]">Tidak ada pengajuan yang perlu ditinjau saat ini.</p>
               </div>
             )}
           </div>

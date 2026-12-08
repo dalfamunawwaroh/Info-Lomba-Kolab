@@ -13,6 +13,24 @@ import {
 
 const PAGE_SIZE = 9;
 
+/** Pendaftaran dianggap tutup bila deadline sudah lewat (dihitung per tanggal, bukan jam). */
+function isRegistrationClosed(comp) {
+  const raw = comp?.registration_deadline;
+  if (!raw) return false;
+  const d = new Date(raw);
+  if (Number.isNaN(d.getTime())) return false;
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+  const deadline = new Date(d);
+  deadline.setHours(0, 0, 0, 0);
+  return deadline < today;
+}
+
+/** Lomba yang gagal didaftar: belum mulai tapi pendaftarannya sudah tutup. */
+function isClosedUpcoming(comp) {
+  return comp?.status === 'upcoming' && isRegistrationClosed(comp);
+}
+
 export default function DaftarLombaPage() {
   const { user, isMahasiswa, isDosen } = useAuth();
   const basePath = isDosen ? '/dosen' : '/mahasiswa';
@@ -52,21 +70,25 @@ export default function DaftarLombaPage() {
   const categories = useMemo(() => [...new Set(all.map((c) => c.category).filter(Boolean))], [all]);
   const counts = useMemo(() => ({
     all: all.length,
-    upcoming: all.filter((c) => c.status === 'upcoming').length,
+    upcoming: all.filter((c) => c.status === 'upcoming' && !isRegistrationClosed(c)).length,
     ongoing: all.filter((c) => c.status === 'ongoing').length,
     completed: all.filter((c) => c.status === 'completed').length,
+    closed: all.filter(isClosedUpcoming).length,
   }), [all]);
 
   const list = useMemo(() => {
     let l = all;
-    if (status) l = l.filter((c) => c.status === status);
+    if (status === 'closed') l = l.filter(isClosedUpcoming);
+    else if (status) l = l.filter((c) => c.status === status && !isClosedUpcoming(c));
     if (category) l = l.filter((c) => c.category === category);
     const by = {
       deadline: (a, b) => String(a.registration_deadline || '9').localeCompare(String(b.registration_deadline || '9')),
       newest: (a, b) => String(b.created_at || '').localeCompare(String(a.created_at || '')),
       name: (a, b) => String(a.title || a.name).localeCompare(String(b.title || b.name)),
     };
-    return [...l].sort(by[sort]);
+    const sorted = [...l].sort(by[sort]);
+    // Yang pendaftarannya sudah ditutup selalu ditaruh paling bawah
+    return [...sorted.filter((c) => !isClosedUpcoming(c)), ...sorted.filter(isClosedUpcoming)];
   }, [all, status, category, sort]);
 
   const totalPages = Math.max(1, Math.ceil(list.length / PAGE_SIZE));
@@ -111,6 +133,7 @@ export default function DaftarLombaPage() {
             { value: 'upcoming', label: 'Buka Pendaftaran', count: counts.upcoming },
             { value: 'ongoing', label: 'Berlangsung', count: counts.ongoing },
             { value: 'completed', label: 'Selesai', count: counts.completed },
+            { value: 'closed', label: 'Pendaftaran Ditutup', count: counts.closed },
           ]}
         />
       </div>

@@ -1,28 +1,28 @@
 import { useState, useEffect } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { Bell, Menu, Search, Sun, Moon, Settings } from 'lucide-react';
 import { useAuth } from '@/hooks/useAuth';
 import useUIStore from '@/store/uiStore';
+import useNotificationStore from '@/store/notificationStore';
 import { getInitials } from '@/utils/helpers';
-import notificationService from '@/services/notificationService';
 import { AdminProfileModal } from '@/components/admin/AdminProfileModal';
 
 export function Header() {
   const { user, isAdmin } = useAuth();
   const { setSidebarOpen, theme, toggleTheme } = useUIStore();
-  const [unreadCount, setUnreadCount] = useState(0);
+  const { unreadCount, refresh } = useNotificationStore();
   const [profileOpen, setProfileOpen] = useState(false);
+  const location = useLocation();
 
   const profilePath = `/${user?.role || 'admin'}/profile`;
   const settingsPath = `/${user?.role || 'admin'}/settings`;
   const notificationsPath = `/${user?.role || 'admin'}/notifications`;
 
+  // Muat ulang badge setiap kali pindah halaman agar selalu sinkron.
   useEffect(() => {
     if (!user) return;
-    notificationService.getNotifications()
-      .then((res) => setUnreadCount(res.data?.unread_count || 0))
-      .catch(() => {});
-  }, [user]);
+    refresh();
+  }, [user, location.pathname, refresh]);
 
   return (
     <header className="sticky top-0 z-30 flex h-24 items-center justify-between px-6 lg:px-10 bg-white/80 dark:bg-[#0B0D11]/80 backdrop-blur-xl border-b border-slate-200/80 dark:border-white/10 mb-6 transition-all duration-300">
